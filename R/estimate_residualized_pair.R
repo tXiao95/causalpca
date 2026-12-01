@@ -64,6 +64,8 @@ estimate_residualized_pair <- function(Y, X, C, C_models) {
 #' @param X Numeric matrix of treatments.
 #' @param C Numeric matrix of confounders.
 #' @param fitter The wrapper function to train the models (e.g., SL_nuisance_fitter).
+#'   Fitters with attribute `uses_target_index = TRUE` also receive target_index
+#'   equal to 0 for Y or the one-based exposure column for X.
 #' @param ... Additional arguments passed to the fitter.
 #' @return A list containing $Y_model and $X_models.
 
@@ -72,14 +74,19 @@ train_nuisance_models <- function(Y, X, C, fitter, ...) {
   C_df <- as.data.frame(C)
   p <- ncol(X_df)
   
-  # Train E[Y|C]
-  Y_model <- nuisance_C_model(target = Y, C = C_df, fitter = fitter, ...)
+  fit_target <- function(values, index) {
+    if (isTRUE(attr(fitter, "uses_target_index"))) {
+      return(nuisance_C_model(values, C_df, fitter, ..., target_index = index))
+    }
+    nuisance_C_model(values, C_df, fitter, ...)
+  }
+  Y_model <- fit_target(Y, 0L)
   
   # Train E[X_i|C] for all p dimensions
   X_models <- vector("list", p)
   for (i in 1:p) {
     message("Training Model X", i, "|C")
-    X_models[[i]] <- nuisance_C_model(target = X_df[, i], C = C_df, fitter = fitter, ...)
+    X_models[[i]] <- fit_target(X_df[, i], i)
   }
   
   return(list(
