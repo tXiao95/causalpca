@@ -673,7 +673,7 @@ Current methods are:
   \textbf{qgcomp}: Estimates \(\mathbb{E}(Y^{a+1})-\mathbb{E}(Y^a)\),
   where \(a\) is joint quantile increase in all exposures in \(X\).
 \item
-  \textbf{LMTP}: Estimates \(\mathbb{E}(Y^{A+\delta}-Y^A)\) where
+  \textbf{LMTP}: Estimates \(\mathbb{E}(Y^{X+\delta}-Y^X)\) where
   \(\delta\) is some shift intervention (e.g., increase exposures by
   5\%)
 \end{itemize}
@@ -948,6 +948,8 @@ it follows that \[
 
 \begin{frame}{Estimation of \(\widetilde{Y}\)}
 \protect\phantomsection\label{estimation-of-widetildey}
+We have multiple options for \(\widetilde{Y}\):
+
 \begin{enumerate}
 \tightlist
 \item
@@ -1019,13 +1021,8 @@ where \(w_{ij} = K_h(X_i-X_j) / \sum^n_{\ell=1} K_h(X_i - X_\ell)\).
 
 \begin{frame}{Alternative approach}
 \protect\phantomsection\label{alternative-approach}
-The CSDR approach improves on the MSM approach by avoiding numerical
-optimization on \(\beta\)-dependent nuisances.
-
-\vspace{0.4cm}
-
-However, estimation of \(\widetilde{Y}\) still involves nuisance
-estimation of \(m(x,c)\) and \(\pi(x\mid c)\).
+Estimation of \(\widetilde{Y}\) still involves nuisance estimation of
+\(m(x,c)\) and \(\pi(x\mid c)\).
 
 \vspace{0.4cm}
 
@@ -1403,10 +1400,72 @@ decreasing birthweight.
 
 \section{Some thoughts on mixtures}\label{some-thoughts-on-mixtures}
 
-\begin{frame}{My opinion}
-\protect\phantomsection\label{my-opinion}
-I believe the biggest issues in causal inference for environmental
-mixtures are positivity violations.
+\begin{frame}{Positivity violations}
+\protect\phantomsection\label{positivity-violations}
+I believe the central issue in causal inference for mixtures is
+\textbf{positivity}.
+
+To make conclusions at an exposure level \(x=(x_1,...,x_p)\), we require
+for all \((x,c)\) combinations (can observe that exposure value at each
+covariate profile): \[
+f_{X\mid C}(X=x\mid C) > 0.
+\]
+
+Many mixtures analyses violate this condition and make strong
+conclusions in regions with low support from the data.
+\end{frame}
+
+\begin{frame}{Proposed solutions to positivity}
+\protect\phantomsection\label{proposed-solutions-to-positivity}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.6\linewidth}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Convex hull} {\color{emoryblue}(Antonelli and Zigler 2024)}:
+  use visual heuristic and computational algorithm to assess what points
+  can be evaluated
+\item
+  \textbf{CSDR} {\color{emoryblue}(Hsiao et al. 2026)}: estimate
+  dose-response in a lower-dimensional space where positivity is easier
+  to satisfy
+\item
+  \textbf{LMTP} {\color{emoryblue}(Rudolph et al. 2026)}: change
+  estimand from dose-response to stochastic intervention, positivity
+  easier to satisfy near natural value of exposure.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.38\linewidth}
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{convex_hull.png}
+\end{column}
+\end{columns}
+
+\pause
+
+\vspace{0.4cm}
+\begin{center}
+All of these still require the user to determine what a ``valid" exposure is
+\end{center}
+\end{frame}
+
+\begin{frame}{Latent spaces as a solution}
+\protect\phantomsection\label{latent-spaces-as-a-solution}
+\begin{itemize}
+\tightlist
+\item
+  We can't really hope to learn all possible mixture profiles
+  \((x_1,x_2,...,x_p)\) given every covariate \(C=c\).
+\item
+  A promising direction is to learn low-dimensional latent spaces where
+  the exposures ``actually operate''
+\item
+  qgcomp does this but imposes strong restrictions (all exposures move
+  together in one index by quantile).
+\item
+  CSDR relaxes these and attempts to estimate the structure and
+  dimension for \(\beta^\top X\), but still may not be accurate.
+\end{itemize}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{References}
@@ -1425,6 +1484,11 @@ mixtures are positivity violations.
 
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-antonelliCausalAnalysisAir2024}
+Antonelli, Joseph, and Corwin Zigler. 2024. {``Causal Analysis of Air
+Pollution Mixtures: Estimands, Positivity, and Extrapolation.''}
+\emph{American Journal of Epidemiology} 193 (10): 1392--98.
+
 \bibitem[\citeproctext]{ref-bobbBayesianKernelMachine2015}
 Bobb, Jennifer F., Linda Valeri, Birgit Claus Henn, et al. 2015.
 {``Bayesian Kernel Machine Regression for Estimating the Health Effects
