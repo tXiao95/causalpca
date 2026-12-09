@@ -1,5 +1,4 @@
 library(SuperLearner)
-library(torch)
 
 #' Fit a Global Outcome Regression Object E[Y | X, C]
 #' 
@@ -94,10 +93,11 @@ SL_outcome_fitter <- function(Y, XC_df, SL.lib = c("SL.glm", "SL.glmnet", "SL.xg
 
 # Neural Network ----------------------------------------------------------
 
-torch_set_num_threads(1)
 
 nn_outcome_fitter <- function(Y, XC_df, arch = "128_64_32", epochs = 1000, lr = 0.01, seed = NULL, ...) {
   
+  library(torch)
+  torch_set_num_threads(1)
   # ENFORCE REPRODUCIBILITY: Use the simulation iteration seed if provided
   if (!is.null(seed)) {
     torch_manual_seed(seed)
@@ -159,6 +159,7 @@ nn_outcome_fitter <- function(Y, XC_df, arch = "128_64_32", epochs = 1000, lr = 
 }
 
 predict.nn_fit <- function(object, newdata, ...) {
+  library(torch)
   object$model$eval()
   
   X_mat <- as.matrix(newdata)

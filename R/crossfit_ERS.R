@@ -16,6 +16,7 @@ library(data.table)
 #' @param delta_n Small positive threshold to floor propensity scores. Defaults to 1e-16.
 #' @param optimize_bw Logical. If TRUE and estimator is "DR", dynamically calculates the AMSE-optimal bandwidth.
 #' @param args_outcome List of additional arguments to pass to outcome_fitter.
+#' @param return_influence Include the final DR influence values (observations by target).
 #' @param args_gps List of additional arguments to pass to gps_fitter.
 #' 
 #' @return A list containing the globally aggregated 'results' data frame and 'metadata'.
@@ -31,10 +32,12 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
                          delta_n = 1e-16,
                          optimize_bw = FALSE,
                          args_outcome = list(),
-                         args_gps = list()) {
+                         args_gps = list(),
+                         return_influence = FALSE) {
   
   estimator <- match.arg(estimator)
   
+  if (return_influence && estimator != "DR") stop("Influence values require DR.")
   n <- length(Y)
   X_df <- as.data.frame(X)
   C_df <- as.data.frame(C)
@@ -156,7 +159,7 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
         
         if (den < 1e-12) {
           psi_i <- m_hat_j - ra_est
-          return(list(est = ra_est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i)))
+          return(list(est = ra_est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i), influence = if (return_influence) psi_i))
         }
         
         w_i <- n * (K_weights * inv_pi) / den 
@@ -165,7 +168,7 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
         
         # The true DML influence function utilizing the full N cross-fitted residuals
         psi_i <- w_i * (Y - m_obs_full) + (m_hat_j - est)
-        return(list(est = est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i)))
+        return(list(est = est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i), influence = if (return_influence) psi_i))
       }
       
       if (optimize_bw) {
@@ -194,7 +197,7 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
       
       return(list(
         row = c(estimate = final$est, se = final$se, ci_lower = final$est - 1.96*final$se, ci_upper = final$est + 1.96*final$se),
-        h = h_out
+        h = h_out, influence = final$influence
       ))
     }
   })
@@ -208,7 +211,7 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
   results_df <- cbind(x_eval_df, as.data.frame(res_matrix), as.data.frame(bw_matrix))
   rownames(results_df) <- NULL
   
-  return(list(
+  output <- list(
     results = results_df,
     metadata = list(
       estimator = estimator,
@@ -217,5 +220,8 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
       seed = seed,
       optimized_bw = optimize_bw
     )
-  ))
+  )
+  if (return_influence)
+    output$influence <- do.call(cbind, lapply(loop_out, `[[`, "influence"))
+  output
 }
