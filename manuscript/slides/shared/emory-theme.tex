@@ -1,0 +1,335 @@
+% ---------- Packages ----------
+\usepackage{booktabs}
+\usepackage{etoolbox}
+
+% ---------- Emory palette ----------
+\definecolor{emoryblue}{HTML}{1E376D}
+\definecolor{emorygold}{HTML}{D9AB28}
+\definecolor{emorygolddark}{HTML}{8A5A00}
+\definecolor{textcharcoal}{HTML}{20242B}
+\definecolor{secondarygray}{HTML}{667085}
+\definecolor{lightpanel}{HTML}{F2F5F8}
+\definecolor{rulegray}{HTML}{D9DEE5}
+\definecolor{softgold}{HTML}{FBF5E6}
+
+% ---------- Global appearance ----------
+\setbeamercolor{normal text}{fg=textcharcoal,bg=white}
+\setbeamercolor{structure}{fg=emoryblue}
+\setbeamercolor{alerted text}{fg=emorygolddark}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{page number in head/foot}{
+  fg=secondarygray,
+  bg=white
+}
+
+\setbeamerfont{title}{
+  series=\bfseries,
+  size=\LARGE
+}
+
+\setbeamerfont{subtitle}{
+  shape=\itshape,
+  size=\large
+}
+
+\setbeamerfont{frametitle}{
+  series=\bfseries,
+  size=\Large
+}
+
+\setbeamerfont{section title}{
+  series=\bfseries,
+  size=\huge
+}
+
+\setbeamerfont{block title}{
+  series=\bfseries
+}
+
+\setbeamerfont{page number in head/foot}{
+  size=\scriptsize
+}
+
+\setbeamersize{
+  text margin left=0.60cm,
+  text margin right=0.60cm
+}
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamercolor{title}{
+  fg=emoryblue,
+  bg=white
+}
+
+\setbeamercolor{subtitle}{
+  fg=textcharcoal,
+  bg=white
+}
+
+\setbeamercolor{author}{
+  fg=textcharcoal,
+  bg=white
+}
+
+\setbeamercolor{institute}{
+  fg=secondarygray,
+  bg=white
+}
+
+\setbeamercolor{date}{
+  fg=secondarygray,
+  bg=white
+}
+
+\setbeamercolor{title separator}{
+  fg=emorygold
+}
+
+\setbeamertemplate{title separator}{%
+  \par
+  \kern0.55em
+  {\color{emorygold}\rule{2.2cm}{1.2pt}}
+  \par
+  \kern0.55em
+}
+
+% Reserve a dedicated column for the logo so that long titles cannot
+% overlap it.
+\makeatletter
+\setbeamertemplate{title page}{%
+  % Filling the frame height prevents Beamer's default vertical centering
+  % from pushing this composition back toward the middle of the slide.
+  \vbox to 0.88\textheight{%
+    \vspace*{0.45cm}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.72\textwidth}
+        \vbox to 0.80\textheight{%
+          \vspace*{0.55cm}
+          \ifx\inserttitle\@empty\else
+            {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+            \usebeamertemplate*{title separator}
+          \fi
+          \ifx\insertsubtitle\@empty\else
+            {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}%
+             \linespread{1.05}\selectfont\insertsubtitle\par}
+          \fi
+          \vfill
+          \ifx\insertauthor\@empty\else
+            {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+          \fi
+          \ifx\insertdate\@empty\else
+            \vspace{0pt}
+            {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+          \fi
+          \ifx\insertinstitute\@empty\else
+            \vspace{0.27cm}
+            {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+          \fi
+          % Balance the flexible gap above the presenter details against
+          % a modest lower margin; this keeps neither area oversized.
+          \vspace{0.30cm}
+        }
+      \end{column}
+      \begin{column}{0.24\textwidth}
+        \vspace*{0.55cm}
+        \raggedleft
+        \IfFileExists{../shared/images/ShieldEmory_hz_280_pres2023.png}{%
+          \includegraphics[width=\linewidth]{../shared/images/ShieldEmory_hz_280_pres2023.png}%
+        }{}
+      \end{column}
+    \end{columns}
+    \vfill
+  }
+}
+\makeatother
+
+% ---------- Compact full-width frame title bar ----------
+\setbeamercolor{frametitle}{
+  fg=white,
+  bg=emoryblue
+}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[
+    wd=\paperwidth,
+    sep=0.20cm,
+    leftskip=0.15cm,
+    rightskip=0.15cm
+  ]{frametitle}
+    \usebeamerfont{frametitle}
+    \strut\insertframetitle\strut
+  \end{beamercolorbox}
+}
+
+% ---------- Section dividers ----------
+\setbeamercolor{section page}{
+  fg=white,
+  bg=emoryblue
+}
+
+\setbeamertemplate{section page}{%
+  \centering
+  {\usebeamerfont{section title}\usebeamercolor[fg]{section page}%
+   \insertsection\par}
+  \vspace{0.22cm}
+  {\color{emorygold}\rule{2.2cm}{0.8pt}\par}
+}
+
+\AtBeginSection[]{%
+  \begingroup
+    \setbeamercolor{background canvas}{bg=emoryblue}
+    \begin{frame}[
+      plain,
+      noframenumbering,
+      c
+    ]
+      \sectionpage
+    \end{frame}
+  \endgroup
+}
+
+% ---------- Lists ----------
+\setbeamertemplate{itemize item}{%
+  \color{emorygold}
+  \raisebox{0.12em}{
+    \scriptsize$\bullet$
+  }
+}
+
+\setbeamertemplate{itemize subitem}{%
+  \color{emoryblue}
+  \raisebox{0.08em}{
+    \tiny$\bullet$
+  }
+}
+
+\setbeamertemplate{enumerate item}{%
+  \color{emoryblue}
+  \insertenumlabel.
+}
+
+% ---------- Blocks ----------
+% Use Beamer's native rounded shadow so the complete lower and right
+% perimeter is covered. Reduce opacity at the shadow-fill stage; changing
+% beamer@safeblack would also recolor Beamer's clipping mask.
+\makeatletter
+\patchcmd{\endbeamerboxesrounded}
+  {\pgfsetfillcolor{beamer@safeblack}}
+  {\pgfsetfillcolor{beamer@safeblack}%
+   \pgfsetfillopacity{0.24}}
+  {}
+  {\PackageWarning{emory-theme}{Could not reduce block shadow opacity}}
+\makeatother
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+% Standard block: blue heading, pale blue body
+\setbeamercolor{block title}{
+  fg=white,
+  bg=emoryblue
+}
+
+\setbeamercolor{block body}{
+  fg=textcharcoal,
+  bg=lightpanel
+}
+
+% Alert block: gold heading, pale gold body
+\setbeamercolor{block title alerted}{
+  fg=textcharcoal,
+  bg=emorygold
+}
+
+\setbeamercolor{block body alerted}{
+  fg=textcharcoal,
+  bg=softgold
+}
+
+% Example block: gray heading
+\setbeamercolor{block title example}{
+  fg=white,
+  bg=secondarygray
+}
+
+\setbeamercolor{block body example}{
+  fg=textcharcoal,
+  bg=lightpanel
+}
+
+% ---------- Footer ----------
+% Hides numbering on the title and section-divider slides. The main-deck
+% denominator stops at the recorded boundary; appendix frames use A1/A2.
+\makeatletter
+\newcommand{\csdrrecordappendixboundary}{\beamer@appendixwrite}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \ifnum\value{framenumber}>1
+    \hbox{%
+      \begin{beamercolorbox}[
+        wd=\paperwidth,
+        ht=0.28cm,
+        dp=0.16cm,
+        rightskip=0.55cm
+      ]{page number in head/foot}
+        \hfill
+        \ifnum\value{framenumber}>\insertmainframenumber\relax
+          A\the\numexpr\value{framenumber}-\insertmainframenumber\relax
+          \,/\,%
+          A\the\numexpr\inserttotalframenumber-\insertmainframenumber\relax
+        \else
+          \the\numexpr\value{framenumber}-1\relax
+          \,/\,%
+          \the\numexpr\insertmainframenumber-1\relax
+        \fi
+      \end{beamercolorbox}
+    }
+  \fi
+}
+\makeatother
+
+% ---------- Tables and code ----------
+\AtBeginEnvironment{tabular}{
+  \color{textcharcoal}
+}
+
+\AtBeginDocument{
+  \definecolor{shadecolor}{HTML}{F2F5F8}
+}
+
+% Number standard figure captions and keep them visually secondary.
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{caption}{size=\small}
+\setbeamercolor{caption name}{fg=secondarygray}
+\setbeamercolor{caption}{fg=secondarygray}
+\DeclareCaptionFont{pfasapplication}{%
+  \sffamily\fontsize{7.0}{8.4}\selectfont
+}
+
+% Compact target icon for the plain-language estimand callout.
+\newcommand{\targeticon}{%
+  \tikz[baseline=-0.50ex,scale=0.12]{%
+    \draw[emoryblue,line width=0.55pt] (0,0) circle (1);
+    \draw[emoryblue,line width=0.55pt] (0,0) circle (0.58);
+    \fill[emoryblue] (0,0) circle (0.17);
+  }%
+}
+
+% Shared type size for all workflow-slide code and console panels.
+\newcommand{\workflowcodefont}{\fontsize{6.3}{7.1}\selectfont}
+
+% ---------- Semantic emphasis commands ----------
+% Proposed method or other primary concept
+\newcommand{\method}[1]{%
+  \textcolor{emoryblue}{\textbf{#1}}%
+}
+
+% Focal element; safe inside equations
+\newcommand{\focus}[1]{%
+  \textcolor{emorygolddark}{#1}%
+}
+
+% Secondary explanation
+\newcommand{\muted}[1]{%
+  \textcolor{secondarygray}{#1}%
+}

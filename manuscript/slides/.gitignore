@@ -1,0 +1,6 @@
+local-build/
+*.aux
+*.log
+*.vrb
+*.nav
+*.snm

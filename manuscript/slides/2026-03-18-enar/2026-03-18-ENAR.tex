@@ -1,0 +1,1283 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  ignorenonframetext,
+  4pt]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\usetheme[]{metropolis}
+\usecolortheme[]{default}
+\usefonttheme[]{default}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{booktabs}
+% Define custom colors
+\definecolor{customblue}{HTML}{1e376d}
+\definecolor{customgold}{HTML}{d9ab28}
+
+% Change main color for frame title bar (spanning the slide length)
+\setbeamercolor{frametitle}{bg=customblue,fg=white}
+
+% Change title text on the title frame to customblue
+\setbeamercolor{title}{bg=customblue,fg=customblue}
+
+% Modify the color of the horizontal line in the title slide (Metropolis default line)
+\setbeamercolor{title separator}{fg=customgold}
+
+% Set the section title page bar to customblue
+\setbeamercolor{section title}{fg=customblue,bg=customblue}
+\setbeamercolor{background canvas}{bg=white}
+
+
+
+
+
+% Add logo to the top right of the title slide
+\titlegraphic{%
+  \hfill%
+  \includegraphics[width=3cm]{../shared/images/ShieldEmory_hz_280_pres2023.png}%
+}
+
+% Define the last slide to count in the total (Change this manually to match the "Conclusion" slide number)
+\newcounter{finalslide}
+\setcounter{finalslide}{44} % Change this to the last slide before "Conclusion"
+
+% Add slide number in the lower right
+ \setbeamertemplate{footline}{
+   \leavevmode%
+   \ifnum\value{framenumber}>1
+     \ifnum\value{framenumber}>\numexpr\value{finalslide}+1\relax % Hide numbering one slide after "Conclusion"
+     \else
+       \hfill%
+       \usebeamercolor[fg]{page number in head/foot}%
+       \usebeamerfont{page number in head/foot}%
+       \the\numexpr\value{framenumber}-1\relax{} / \the\value{finalslide}\kern1em
+     \fi
+   \fi
+}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Causal sufficient dimension reduction for multiple continuous exposures},
+  pdfauthor={Thomas Hsiao, Ph.D.~March 19th, 2026},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{\texorpdfstring{Causal sufficient dimension reduction for
+multiple continuous
+exposures}{Causal sufficient dimension reduction for multiple continuous exposures}}
+\subtitle{\texorpdfstring{an application to environmental mixtures
+analysis}{an application to environmental mixtures analysis}}
+\author{Thomas Hsiao, Ph.D.~\newline March 19th, 2026}
+\date{}
+\institute{Emory University \newline Rollins School of Public Health
+\newline Department of Biostatistics and Bioinformatics}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\section{Introduction}\label{introduction}
+
+\begin{frame}{Goals of Mixtures Analysis}
+\protect\phantomsection\label{goals-of-mixtures-analysis}
+Evaluating the health effects of complex environmental mixtures has
+become a central priority for the NIEHS.
+
+\pause
+
+\begin{itemize}
+\item
+  Assess the joint health impact
+\item
+  Identify important contributors
+\item
+  Inform policy regulations
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Environmental mixtures analysis methods}
+\protect\phantomsection\label{environmental-mixtures-analysis-methods}
+Single-index methods (\(d=1\)):
+
+\begin{itemize}
+\item
+  Weighted quantile sum regression (WQS)
+\item
+  Quantile \(g\)-computation (qgcomp)
+\end{itemize}
+
+Dimension reduction methods (\(1<d<p\)):
+
+\begin{itemize}
+\item
+  Principal components pursuit regression (PCP)
+\item
+  Bayesian multiple index models (BMIM)
+\end{itemize}
+
+Full exposure-response surface (ERS) methods(\(d=p\)):
+
+\begin{itemize}
+\item
+  Bayesian kernel machine regression (BKMR)
+\item
+  Bayesian additive regression trees (BART)
+\item
+  Distributed lag models with regression trees (DLM tree)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations of existing methods}
+\protect\phantomsection\label{limitations-of-existing-methods}
+General structure of the methods is: \[
+Y = h(X) + C^\top \gamma + \epsilon
+\] and differ by how they estimate \(h\).
+
+\pause
+
+\begin{enumerate}
+\tightlist
+\item
+  The truth might lie between the single index and full ERS paradigms.
+\end{enumerate}
+
+\pause
+
+\begin{enumerate}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Many dimension reduction methods don't take into account the outcome
+  \(Y\)
+\end{enumerate}
+
+\pause
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  None of these (except for qgcomp sometimes) are \emph{causal
+  inference} methods.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Proposed solution}
+\protect\phantomsection\label{proposed-solution}
+We propose a method, \textbf{causal sufficient dimension reduction},
+that is simultaneously \emph{causal}, \emph{flexible}, and
+\emph{interpretable}.
+\end{frame}
+
+\section{Causal inference}\label{causal-inference}
+
+\begin{frame}{Notation}
+\protect\phantomsection\label{notation}
+\begin{itemize}
+\item
+  Observed data:
+  \(O=(Y, X, C) \in \mathcal{Y}\times\mathcal{X}\times\mathcal{C}\)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(Y \in \mathbb{R}\): continuous outcome\\
+  \item
+    \(X \in \mathbb{R}^p\): continuous exposures\\
+  \item
+    \(Z \in \mathbb{R}^d\): latent exposures\\
+  \item
+    \(C \in \mathbb{R}^q\): covariates
+  \end{itemize}
+\item
+  Data: i.i.d. sample \(({O}_1,\dots,{O}_n)\)
+\item
+  Potential outcomes: \(Y^{x}\) = outcome under exposure \(x\)
+\item
+  Causal mean with intervention \(x\):
+  \(\mu(x) := \mathbb{E}\!\left[Y^{{x}}\right]\)
+\item
+  Outcome regression:
+  \(m({x}, {c}):= \mathbb{E}(Y \mid {X} = {x}, {C}={c})\)
+\item
+  Propensity score:
+  \(\pi({x}\mid {c})=\partial P({X}\leq {x}\mid {C}={c}) / \partial{x}\)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Doubly robust estimation of causal ERS}
+\protect\phantomsection\label{doubly-robust-estimation-of-causal-ers}
+Colangelo \& Lee (2025) and Zhang \& Chen (2025) provide a
+\(\sqrt{nh}\)-convergent doubly-robust estimator for the dose-response
+curve for univariate continuous treatments.
+
+We extend to the multivariate case as follows:
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-important-color!10!white, colframe=quarto-callout-important-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={Doubly-robust estimator of \(\mu(x)\)}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+\[
+    \hat{\mu}_{DR}(x) = \frac{1}{nh^p} \sum_{i=1}^n \Bigg\{\frac{K\left(\frac{X_i - x}{h}\right)}{\widehat{\pi}(X_i \mid C_i)}\cdot [Y_i - \widehat{m}(x, C_i)] + h^p \cdot \widehat{m}(x, C_i)\Bigg\}.
+\]
+
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Room for improvement}
+\protect\phantomsection\label{room-for-improvement}
+We have a doubly robust estimator of \(\mu(x)\) for multiple continuous
+exposures.
+
+\pause
+
+It requires nuisance estimation of \(m(x,c)\) and \(\pi(x \mid c)\).
+
+\pause
+
+Fitting a \((p+q)\)-regression and a \(p\)-variate conditional density
+with \(q\) regressors can be hard!
+\end{frame}
+
+\begin{frame}{}
+\protect\phantomsection\label{section}
+Can we find a low rank \(Z\) that preserves all the information about
+\(\mu(x)\) contained in \(X\)?
+\end{frame}
+
+\section{Sufficient dimension
+reduction}\label{sufficient-dimension-reduction}
+
+\begin{frame}{Sufficient Dimension Reduction (SDR)}
+\protect\phantomsection\label{sufficient-dimension-reduction-sdr}
+\textbf{Goal:} find a linear transformation
+\(\beta \in \mathbb{R}^{p \times d}\) that retains all information about
+\(\mathbb{E}(Y\mid X)\) in \({X}\).
+
+\[
+  \mathbb{E}(Y\mid {X}={x})
+   = \mathbb{E}(Y\mid \beta^\top{X}=\beta^\top {x})
+\]
+
+We refer to \(\text{span}(\beta)\) as the \textbf{central mean subspace
+(CMS)} denoted by \(\mathcal{S}_{\mathbb{E}(Y\mid X)}\).
+\end{frame}
+
+\begin{frame}{Semiparametric Estimation of the CMS}
+\protect\phantomsection\label{semiparametric-estimation-of-the-cms}
+The efficient score for \(\beta\) (Luo and Cai, 2016) is:
+
+\[
+\begin{aligned}
+{U}(\beta)
+&=
+\frac{1}{\sigma^2(X)}
+\left[
+X -
+\frac{\mathbb{E}\{X / \sigma^2(X) \mid \beta^\top X\}}
+{\mathbb{E}\{1 / \sigma^2(X) \mid \beta^\top X\}}
+\right] \\
+&\qquad \times
+\frac{\partial \mathbb{E}(Y\mid \beta^\top X)}{\partial (\beta^\top X)}
+\big[Y - \mathbb{E}(Y \mid \beta^\top X)\big]
+\end{aligned}
+\]
+
+Our estimate \(\hat{\beta}\) solves \(U(\hat{\beta})=0\) by estimating
+nuisances:
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\sigma^2(X):=\text{Var}(Y \mid X)\)
+\item
+  \(\mathbb{E}\{X / \sigma^2(X) \mid \beta^\top X\}\)
+\item
+  \(\mathbb{E}\{1 / \sigma^2(X) \mid \beta^\top X\}\)
+\item
+  \(\partial \mathbb{E}(Y\mid \beta^\top X) / \partial(\beta^\top X)\)
+\item
+  \(\mathbb{E}(Y\mid \beta^\top X)\)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Estimation with MAVE}
+\protect\phantomsection\label{estimation-with-mave}
+The minimum average variance estimator (MAVE) from Xia et al.~(2002)
+achieves estimation of CMS through a variation of local linear
+regression.
+
+\textbf{Model:} \[
+  Y = g(\beta^\top X) + \varepsilon, 
+  \qquad \mathbb{E}(\varepsilon \mid X) = 0
+\]
+
+\textbf{MAVE objective:} \begin{align*}
+  \min_{\beta^\top\beta = I_d,\; \{a_j,{b}_j\}}
+  \sum_{j=1}^n \sum_{i=1}^n 
+  \Big(Y_i - \{a_j +   {b}_j^\top \beta^\top ({X}_i - {X}_j)\}\Big)^2 w_{ij}
+\end{align*}
+
+where \(w_{ij} = K_h(X_i-X_j) / \sum^n_{\ell=1} K_h(X_i - X_\ell)\).
+\end{frame}
+
+\begin{frame}{Motivation for Causal SDR}
+\protect\phantomsection\label{motivation-for-causal-sdr}
+Under confounding, it is clear that
+\(\mathbb{E}(Y\mid X) \neq \mathbb{E}(Y^x)\).
+
+\pause
+
+How can we bridge SDR for \(\mathbb{E}(Y\mid X)\), with the doubly
+robust estimator \(\hat{\mu}_{DR}(x)\) for the ERS from earlier?
+\end{frame}
+
+\section{Causal sufficient dimension
+reduction}\label{causal-sufficient-dimension-reduction}
+
+\begin{frame}{Model formulation}
+\protect\phantomsection\label{model-formulation}
+Suppose that there exists \(\beta\in \mathbb{R}^{p \times d}\)
+
+\[
+\mu(x) = \mu_\beta(\beta^\top x), \qquad x\in \mathcal{X}.
+\]
+
+For causal SDR, our new estimand of interest is the \textbf{causal
+central mean subspace} (CCMS) denoted as
+\(\mathcal{S}_{\mathbb{E}(Y\mid X)}\).
+\end{frame}
+
+\begin{frame}{Semiparametric Estimation in the Causal Setting}
+\protect\phantomsection\label{semiparametric-estimation-in-the-causal-setting}
+Using the theory of marginal structural models (Robins, 2000), Nabi et
+al.~(2022) proposed the following locally efficient score for estimating
+\(\mathcal{S}_{\mathbb{E}(Y^x)}\).
+
+\[
+\begin{aligned}
+\tilde{U}(\beta)
+&=
+\mathbb{E}_q\!\big[\mathbb{E}[{U}^*(\beta)\mid X,C]\mid C\big] \\
+&\quad+
+\frac{\pi^*(X)}{\pi(X\mid C)}
+\Big({U}^*(\beta)-\mathbb{E}[{U}^*(\beta)\mid X,C]\Big)
+\end{aligned}
+\]
+
+where \(U^*\) is the MSM version of the association-based score
+\(U(\beta)\) and \(\mathbb{E}_q(\cdot)\) denotes the \emph{causal} mean.
+\end{frame}
+
+\begin{frame}{Total number of nuisance functions}
+\protect\phantomsection\label{total-number-of-nuisance-functions}
+The number of nuisances required to evaluate \(\tilde{U}(\beta)\) is
+much larger.
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\text{Var}_q(Y \mid X)\)
+\item
+  \(m(x,c)\)
+\item
+  \(\pi(x\mid c)\)
+\item
+  \(\mathbb{E}_q[\cdot \mid C]\)
+\item
+  \(\mathbb{E}_q\{X / \sigma^2(X) \mid \beta^\top X\}\)
+\item
+  \(\mathbb{E}_q\{1 / \sigma^2(X) \mid \beta^\top X\}\)
+\item
+  \(\partial \mathbb{E}_q(Y\mid \beta^\top X) / \partial(\beta^\top X)\)
+\item
+  \(\mathbb{E}_q(Y\mid \beta^\top X)\)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{}
+\protect\phantomsection\label{section-1}
+Is there a way to conduct causal SDR that avoids such heavy
+\(\beta\)-dependent nuisance estimation while attaining acceptable
+efficiency?
+\end{frame}
+
+\begin{frame}{Multiple options for Causal SDR}
+\protect\phantomsection\label{multiple-options-for-causal-sdr}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={New strategy}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Find new variables \(\tilde{Y}\) and \(\tilde{X}\) such that
+\(\mathbb{E}(\tilde{Y} \mid \tilde{X}=x) = \mu_\beta(\beta^\top x)\).
+This allows us to take advantage of standard SDR methods.
+
+\end{tcolorbox}
+
+\pause
+
+\begin{table}
+\centering
+\begin{tabular}{lll}
+\toprule
+Method & $Y$ variable & $X$ variable \\
+\midrule
+Oracle & $\mu(X_i)$ & $X_i$ \\
+Regression adjustment (RA) & $\hat{\mu}_{RA}(X_i)$ & $X_i$ \\
+Doubly robust (DR) & $\hat{\mu}_{DR}(X_i)$ & $X_i$ \\
+Pseudo-outcome (PO) & $\hat{\xi}_i$ & $X_i$ \\
+Residualized pair (RP) & $Y_i - \hat{\mathbb{E}}(Y \mid C_i)$ & $X - \hat{\mathbb{E}}(X \mid C_i)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+\begin{frame}{Structural dimension selection}
+\protect\phantomsection\label{structural-dimension-selection}
+\textbf{NW leave-one-out estimator} \[
+\hat{a}_{d0,j}
+=
+\frac{\sum_{i\neq j} K^{(i,j)}_{h_d} \tilde{Y_i}}
+{\sum_{i\neq j} K^{(i,j)}_{h_d}},
+K^{(i,j)}_{h_d}
+=
+K_{h_d}\{\hat{\beta}_1^\top(\tilde{X}_i-\tilde{X}_j),\dots,\hat{\beta}_d^\top(\tilde{X}_i-\tilde{X}_j)\}
+\]
+
+\textbf{Cross-validated error} \[
+\text{CV}_n(d)
+=
+\frac{1}{n}\sum_{j=1}^{n}
+\big(\tilde{Y}_j-\hat{a}_{d0,j}\big)^2, \qquad \text{CV}_n(0)
+=
+\frac{1}{n}\sum_{i=1}^{n}(\tilde{Y}_i-\bar Y)^2
+\]
+
+\textbf{Estimated structural dimension} \[
+\hat d
+=
+\arg\min_{0\le d\le p}
+\text{CV}_n(d)
+\]
+\end{frame}
+
+\begin{frame}{Summary of causal SDR procedure}
+\protect\phantomsection\label{summary-of-causal-sdr-procedure}
+\begin{enumerate}
+\tightlist
+\item
+  Estimate new response and exposure variables
+  \((\tilde{Y}, \tilde{X})\)
+\item
+  Input the new \((\tilde{Y},\tilde{X})\) into standard MAVE.
+\item
+  Estimate structural dimension with \(\hat{d}\).
+\item
+  Apply Newton-Raphson update to estimate
+  \(\mathcal{S}_{\mathbb{E}(Y^x)}\).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Key question}
+\protect\phantomsection\label{key-question}
+What are the statistical properties of MAVE when
+
+\begin{enumerate}
+\tightlist
+\item
+  Using noisy estimated versions of the true \(Y\) and \(X\)?
+\item
+  When \(\epsilon=0\) (since \(\hat{\mu}(x)\) converges to a
+  deterministic quantity)?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Causal MAVE convergence}
+\protect\phantomsection\label{causal-mave-convergence}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={Theorem (Convergence of csMAVE)}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Under regularity assumptions, if \(h\to 0\), \(d \geq d_0\), and
+\(nh^p / \log(n)\to \infty\), then \[
+\big\lVert (I_p-\hat{\beta}\hat{\beta}^\top) \beta\big\rVert = O_p(h^3 + h \delta_n + h^{-1}\delta_n^2+\textcolor{red}{h^{-1}R_n})
+\] where \(\delta_n=\{\log n / (nh^p)\}^{1/2}\) and
+\(\displaystyle \max_{1 \le i \le n} |\hat{\mu}(X_i) - \mu(X_i)| = O_p(R_n)\).
+
+\end{tcolorbox}
+
+The MAVE convergence rate is maintained so long as \(R_n\) is fast
+enough (if \(d_0\) is small and \(m(x,c)\) and \(\pi(x\mid c)\) are
+estimated well).
+\end{frame}
+
+\begin{frame}{Dimension estimator}
+\protect\phantomsection\label{dimension-estimator}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={Theorem (Consistency of \(\hat{d}\))}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+The estimator \(\hat{d}\) converges to the structural dimension \(d_0\)
+in probability as \(n\to\infty\).
+
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Post dimension reduction inference}
+\protect\phantomsection\label{post-dimension-reduction-inference}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={Theorem (Post dimension reduction inference)}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Let \(\sqrt{n}(\hat{\beta}_n - \beta_0) = O_P(1)\) and
+\(\hat{\mu}_{DR}(x;\beta)\) be the DR estimator using the intervention
+\(\beta^{\top} X\). Under assumptions, if \(h\to 0\) and
+\(nh^d \to \infty\) as \(n \to \infty\), then
+\(\hat{\mu}_{DR}({x}_0; \hat{\beta}_n)\) consistently estimates
+\(\mu({x}_0)\). The estimator based on the estimated reduction is
+asymptotically equivalent to the oracle estimator: \[
+\sqrt{nh_n^d} \big\{ \hat{\mu}_{DR}({x}_0; \hat{\beta}_n) - \hat{\mu}_{DR}({x}_0; \beta_0) \big\} = o_P(1)
+\]
+
+\end{tcolorbox}
+
+Plugging in \(\hat{\beta}\) into the DR estimator gives no penalty
+(asymptotically) compared to the true \(\beta_0\).
+\end{frame}
+
+\begin{frame}{Why not interpret \(\beta\) directly?}
+\protect\phantomsection\label{why-not-interpret-beta-directly}
+Suppose \(d_0=2\).
+
+\begin{block}{Basis representation 1}
+\protect\phantomsection\label{basis-representation-1}
+\[
+\beta =
+\begin{pmatrix}
+1 & 0 \\
+0 & 1 \\
+0 & 0
+\end{pmatrix}
+\]
+
+Naive interpretation:
+
+\begin{itemize}
+\tightlist
+\item
+  \(X_1\) important
+\item
+  \(X_2\) important
+\item
+  \(X_3\) unimportant
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}
+\begin{block}{Basis representation 2 (same subspace)}
+\protect\phantomsection\label{basis-representation-2-same-subspace}
+\[
+\tilde{\beta} =
+\begin{pmatrix}
+\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \\
+\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \\
+0 & 0
+\end{pmatrix}
+\]
+
+Columns remain \textbf{orthonormal}, and
+
+\[
+\text{span}(\beta) = \text{span}(\tilde{\beta})
+\]
+
+But the entries suggest \textbf{different importance} for \(X_1\) and
+\(X_2\).
+\end{block}
+\end{frame}
+
+\begin{frame}
+\begin{block}{Key point}
+\protect\phantomsection\label{key-point}
+The individual coefficients of \(\beta\) \textbf{depend on the chosen
+orthonormal basis}.
+
+Instead we define the \textbf{Subspace Importance Score}
+\end{block}
+\end{frame}
+
+\begin{frame}{Subspace Importance Score}
+\protect\phantomsection\label{subspace-importance-score}
+We define a measure of variable importance called the \textbf{Subspace
+Importance Score (SIS)}.
+
+Let \[
+P = \beta \beta^\top
+\]
+
+be the \textbf{projection matrix onto the central subspace}
+\(\text{span}(\beta)\).
+
+For exposure \(X_j\), define
+
+\[
+\lambda_j = P_{jj}.
+\]
+\end{frame}
+
+\begin{frame}
+\begin{block}{Properties}
+\protect\phantomsection\label{properties}
+\begin{itemize}
+\item
+  For each \(j=1,\dots,p\),\\
+  \[
+  0 \le \lambda_j \le 1.
+  \]
+\item
+  The scores sum to the \textbf{structural dimension}: \[
+  \sum_{j=1}^p \lambda_j = d.
+  \]
+\item
+  \(\lambda_j\) depends only on the \textbf{subspace
+  \(\text{span}(\beta)\)}, and is invariant to the particular basis used
+  for \(\beta\).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}
+\begin{block}{Interpretation}
+\protect\phantomsection\label{interpretation}
+\(\lambda_j\) measures \textbf{how strongly exposure \(X_j\) contributes
+to the CCMS}.
+
+\begin{itemize}
+\tightlist
+\item
+  \(\lambda_j=1\) → \(X_j\) is completely present in the true ERS\\
+\item
+  \(\lambda_j=0\) → \(X_j\) has no role in the true ERS
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Simulation Analysis}\label{simulation-analysis}
+
+\begin{frame}{Simulation Setup (Part 1)}
+\protect\phantomsection\label{simulation-setup-part-1}
+\textbf{Data Generating Process}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Exposures \& Confounders:} \(p=10\) exposures (\(X\)) with
+  AR(1) correlation (\(\rho=0.8\)) and \(q=5\) independent normal
+  confounders (\(C\)).
+\item
+  \textbf{True Subspace:} The structural dimension is \(d_0=2\), with
+  \(\beta\) solely spanning \(X_1\) and \(X_2\).
+\item
+  \textbf{Outcome Model:} \(Y = h(Z) + g(C) + f(Z,C) + \epsilon\)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(h(Z) = 4\sin(Z_1) + 2Z_2^2 + Z_1Z_2\).
+  \item
+    \(g(C) = 5.0 \tanh(C_1) + 5.0 (C_2^2 - 1) + 5.0 (C_3^2 - 1) + 5.0 \sin(1.5 C_4)\)
+  \item
+    \(f(Z,C)=5C_5(Z_1 + Z_2)\)
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Simulation Setup (Part 2)}
+\protect\phantomsection\label{simulation-setup-part-2}
+\textbf{Nuisance Function Estimation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\(\mathbb{E}[Y \mid X, C]\):} 2-layer neural network via
+  \texttt{torch} using 150 epochs, a 0.05 learning rate, and SiLU
+  activation functions.
+\item
+  \textbf{\(\pi(x \mid c)\):} Linear multivariate normal (MVN) density
+  estimation.
+\item
+  \textbf{\(\mathbb{E}[Y \mid C], \mathbb{E}[X \mid C]\):}
+  \texttt{SuperLearner} ensemble combining GLM, Lasso (\texttt{glmnet}),
+  and Multivariate Adaptive Regression Splines (\texttt{earth}).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Comparison methods}
+\protect\phantomsection\label{comparison-methods}
+\begin{table}
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{>{\bfseries}l p{8.5cm}}
+\toprule
+Method & \textbf{Estimation of the Central Mean Subspace ($\beta$)} \\
+\midrule
+PCA & Top eigenvectors of $\text{Cov}(\mathbf{X})$ (unsupervised). \\
+pCCA & Maximizes linear correlation between $\mathbf{X}$ and $Y$ after linearly partialling out $\mathbf{C}$. \\
+MAVE & MAVE applied to $(Y, X)$. \\
+\textcolor{red}{Oracle-MAVE} & MAVE applied to $\big(\mu(X), X\big)$. \\ 
+\textcolor{red}{RA-MAVE}  & MAVE applied to $(\hat{\mu}_{RA}({X}), X)$. \\
+\textcolor{red}{DR-MAVE} & MAVE applied to $(\hat{\mu}_{DR}({X}), X)$ \\
+\textcolor{red}{PO-MAVE}  & MAVE applied to $(\hat{\xi}, X)$ \\
+\textcolor{red}{RP-MAVE} & MAVE applied to  $(Y - \hat{\mathbb{E}}[Y\mid C], {X} - \hat{\mathbb{E}}[{X}\mid {C}])$. \\
+Full X & No dimension reduction. $\hat{\beta}=I_p$. \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\end{frame}
+
+\begin{frame}{Evaluation metrics}
+\protect\phantomsection\label{evaluation-metrics}
+We want to know how well we estimate
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\mathcal{S}_{\mathbb{E}(Y^x)}\): the causal central mean subspace
+\item
+  \(d_0\): the structural dimension
+\item
+  \(\mu_\beta(z)\): the causal ERS, using \(\hat{Z}=\hat{\beta}^\top X\)
+  in place of \(X\).
+\end{enumerate}
+\end{frame}
+
+\section{Results}\label{results}
+
+\begin{frame}{Estimation of \(\mathcal{S}_{Y^x}\)}
+\protect\phantomsection\label{estimation-of-mathcals_yx}
+\begin{table}
+\centering
+\caption{Mean (SD) Frobenius norm error between estimated and true $\mathcal{S}_{Y^x}$ when $d_0$ is known.}
+
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Method & $n=100$ & $n=500$ & $n=1000$ & $n=2500$ & $n=5000$ \\
+\midrule
+PCA         & 1.997 (0.002) & \textbf{1.997 (0.001)} & 1.997 (0.001) & 1.997 (0.000) & \textbf{1.997 (0.000)} \\
+pCCA        & 1.316 (0.119) & \textbf{1.202 (0.177)} & 1.100 (0.202) & 0.925 (0.219) & \textbf{0.743 (0.203)} \\
+MAVE        & 1.468 (0.220) & \textbf{1.247 (0.247)} & 1.239 (0.229) & 1.281 (0.179) & \textbf{1.299 (0.148)} \\
+Oracle-MAVE & 0.203 (0.084) & \textbf{0.030 (0.010)} & 0.015 (0.005) & 0.006 (0.002) & \textbf{0.003 (0.001)} \\
+RA-MAVE     & 1.276 (0.331) & \textbf{0.442 (0.388)} & 0.216 (0.272) & 0.072 (0.152) & \textbf{0.026 (0.027)} \\
+DR-MAVE     & 1.458 (0.253) & \textbf{0.546 (0.352)} & 0.297 (0.245) & 0.137 (0.138) & \textbf{0.079 (0.066)} \\
+PO-MAVE     & 1.486 (0.315) & \textbf{0.691 (0.484)} & 0.450 (0.433) & 0.292 (0.368) & \textbf{0.230 (0.317)} \\
+RP-MAVE     & 1.658 (0.173) & \textbf{1.339 (0.220)} & 1.171 (0.263) & 0.907 (0.332) & \textbf{0.689 (0.340)} \\
+\bottomrule
+\end{tabular}
+}
+
+\end{table}
+\end{frame}
+
+\begin{frame}{Order Determination}
+\protect\phantomsection\label{order-determination}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+
+\begin{table}
+\centering
+\caption{Proportion of simulations selecting each structural dimension.}
+
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+$n$ & Method & $d=0$ & $d=1$ & $d=2$ & $d=3$ & $d=4$ & $d=5$  \\
+\midrule
+
+500 & MAVE        & 0.00 & 0.00 & \textbf{0.11} & 0.75 & 0.14 & 0.00 \\
+    & Oracle-MAVE & 0.00 & 0.00 & \textbf{1.00} & 0.00 & 0.00 & 0.00 \\
+    & RA-MAVE     & 0.01 & 0.03 & \textbf{0.88} & 0.07 & 0.01 & 0.00 \\
+    & DR-MAVE     & 0.01 & 0.05 & \textbf{0.85} & 0.07 & 0.01 & 0.00 \\
+    & PO-MAVE     & 0.03 & 0.06 & \textbf{0.73} & 0.14 & 0.03 & 0.00 \\
+    & RP-MAVE     & 0.00 & 0.28 & \textbf{0.29} & 0.23 & 0.15 & 0.04 \\
+
+\midrule
+
+5000 & MAVE        & 0.00 & 0.00 & \textbf{0.00} & 1.00 & 0.00 & 0.00 \\
+     & Oracle-MAVE & 0.00 & 0.00 & \textbf{1.00} & 0.00 & 0.00 & 0.00 \\
+     & RA-MAVE     & 0.00 & 0.00 & \textbf{1.00} & 0.00 & 0.00 & 0.00 \\
+     & DR-MAVE     & 0.00 & 0.00 & \textbf{1.00} & 0.00 & 0.00 & 0.00 \\
+     & PO-MAVE     & 0.01 & 0.00 & \textbf{0.92} & 0.07 & 0.00 & 0.00 \\
+     & RP-MAVE     & 0.00 & 0.21 & \textbf{0.74} & 0.05 & 0.00 & 0.00 \\
+
+\bottomrule
+\end{tabular}
+}
+
+\end{table}
+\end{frame}
+
+\begin{frame}{Subspace Importance Scores (\(n=500\))}
+\protect\phantomsection\label{subspace-importance-scores-n500}
+\pandocbounded{\includegraphics[keepaspectratio]{figures/diag_plot_n=500.pdf}}
+\end{frame}
+
+\begin{frame}{Subspace Importance Scores (\(n=5000\))}
+\protect\phantomsection\label{subspace-importance-scores-n5000}
+\pandocbounded{\includegraphics[keepaspectratio]{figures/diag_plot_n=5000.pdf}}
+\end{frame}
+
+\begin{frame}{ERS Pointwise Bias}
+\protect\phantomsection\label{ers-pointwise-bias}
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{../../../results/simulation/main_paper_final_results_nnet/additive/plot_pw_bias.pdf}}
+
+}
+
+\caption{Bias of ERS estimation.}
+
+\end{figure}%
+\end{frame}
+
+\begin{frame}{ERS Pointwise RMSE}
+\protect\phantomsection\label{ers-pointwise-rmse}
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{../../../results/simulation/main_paper_final_results_nnet/additive/plot_pw_rmse.pdf}}
+
+}
+
+\caption{RMSE of ERS estimation.}
+
+\end{figure}%
+\end{frame}
+
+\begin{frame}{ERS Pointwise Coverage}
+\protect\phantomsection\label{ers-pointwise-coverage}
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{../../../results/simulation/main_paper_final_results_nnet/additive/plot_pw_coverage.pdf}}
+
+}
+
+\caption{Coverage of 95\% pointwise CIs.}
+
+\end{figure}%
+\end{frame}
+
+\section{Real data analysis}\label{real-data-analysis}
+
+\begin{frame}{Motivating Dataset}
+\protect\phantomsection\label{motivating-dataset}
+\textbf{Study population:} \(N = 303\) African-American women in Atlanta
+from 2014-2020 with term births.
+
+\textbf{Exposure:} Four log2-transformed PFAS exposures (\(p\)=4): PFOS,
+PFOA, PFNA, PFHxS.
+
+\textbf{Covariates:} Maternal age, BMI, education, tobacco use,
+marijuana use, and infant sex.
+
+\textbf{Outcome:} Birthweight in grams.
+\end{frame}
+
+\begin{frame}{Subspace Importance Scores}
+\protect\phantomsection\label{subspace-importance-scores}
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{figures/diag_plot_notitle.pdf}}
+
+}
+
+\caption{Subspace importance scores between causal SDR and
+assocation-based SDR}
+
+\end{figure}%
+\end{frame}
+
+\begin{frame}{Estimate of the ERS}
+\protect\phantomsection\label{estimate-of-the-ers}
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio]{figures/causal_ers_no_title.pdf}
+
+}
+
+\caption{Causal ERS estimate with 95\% CIs.}
+
+\end{figure}%
+\end{frame}
+
+\begin{frame}{Summary of causal SDR}
+\protect\phantomsection\label{summary-of-causal-sdr}
+We have designed a method that:
+
+\begin{enumerate}
+\tightlist
+\item
+  Implements dimension reduction for \(X\) that preserves the causal
+  dose-response (Theorem 1)
+\end{enumerate}
+
+\pause
+
+\begin{enumerate}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Consistently estimates the true dimension (Theorem 2)
+\end{enumerate}
+
+\pause
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Improves efficiency and coverage over using the original \(X\) and
+  incurs no asymptotic plug-in bias for ERS estimation (Theorem 3)
+\end{enumerate}
+
+\pause
+
+\begin{enumerate}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Leverages existing off-the-shelf tools for SDR
+\end{enumerate}
+
+\pause
+
+\begin{enumerate}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Gives clear outputs for causal ERS estimation and variable importance
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Acknowledgments}
+\protect\phantomsection\label{acknowledgments}
+Thank you to my postdoc advisers Drs. Razieh Nabi and Howard Chang, and
+collaborators Drs. Donghai Liang and Anne Dunlop for access to the
+ATL-AA cohort data!
+\end{frame}
+
+\section{Questions?}\label{questions}
+
+\section{Appendix}\label{appendix}
+
+\begin{frame}{Causal Identification Assumptions}
+\protect\phantomsection\label{causal-identification-assumptions}
+\begin{enumerate}
+\item
+  \textbf{Consistency}: If \(X=x\), then the observed outcome equals the
+  potential outcome: \(Y = Y^x\)
+\item
+  \textbf{Positivity}: Every exposure level has nonzero probability
+  (given covariates):
+  \(\pi(\mathbf{x}\mid\mathbf{c}) \geq \varepsilon > 0\)
+\item
+  \textbf{Conditional ignorability}: Given covariates, exposure is
+  independent of potential outcomes:
+  \(Y^{\mathbf{x}} \;\perp\!\!\!\perp\; \mathbf{X}\mid \mathbf{C}\)
+\end{enumerate}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={Remark (Positivity)}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+We make the positivity assumption here for identification purposes
+rather than assuming its validity in environmental applications.
+However, identifying a low rank \(Z\) can make positivity more tenable
+than for \(X\).
+
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Causal response variables}
+\protect\phantomsection\label{causal-response-variables}
+Recall again the underlying model:
+
+\[
+\mu(x)=g(\beta^\top x), \qquad x\in\mathcal{X}.
+\]
+
+Notice that if \(\mathbb{E}(W \mid X=x)=\mu(x)\), then plugging
+\((W,X)\) into the MAVE yields a valid estimate of the CCMS.
+\end{frame}
+
+\begin{frame}{RA and DR responses}
+\protect\phantomsection\label{ra-and-dr-responses}
+One approach is to estimate \(\mu(x)\) at \(X_1,X_2,...,X_n\) to yield
+\(\hat{\mu}(X_1),...,\hat{\mu}(X_n)\).
+
+This can be achieved with the mentioned RA and DR approaches.
+\end{frame}
+
+\begin{frame}{Pseudo-outcomes (PO)}
+\protect\phantomsection\label{pseudo-outcomes-po}
+By a multivariate extension of Kennedy et al.~(2017), a causal
+pseudo-outcome can be desisgned:
+
+\[
+\xi_{j}=\frac{Y_{j}-m(X_{j},C_{j})}{\pi(X_{j}\mid C_{j})} \left\{\frac{1}{n}\sum_{i=1}^n \pi(X_{j}\mid C_{i}) \right\} + \frac{1}{n}\sum_{i=1}^n m(X_{j}, C_{i}) 
+\] which satisfies
+
+\[
+\xi = \mu_\beta(\beta^\top X) + \epsilon_\xi, \qquad \mathbb{E}(\epsilon_\xi \mid X) = 0.
+\]
+\end{frame}
+
+\begin{frame}{Residualized Pair (RP)}
+\protect\phantomsection\label{residualized-pair-rp}
+The RA, DR, and PO approaches all require estimation of \(m(x,c)\) and
+\(\pi(x\mid c)\), which may be unappealing if the goal is dimension
+reduction.
+
+If we are willing to assume no interaction between \(X\) and \(C\) in
+\(m(x,c)\):
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={Proposition}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Let \(\tilde{Y}=Y-\mathbb{E}(Y\mid C)\) and
+\(\tilde{X}=X-\mathbb{E}(X\mid C)\). Under additive confounding, for
+some smooth function \(\tilde{g}\),
+
+\[
+    \mathbb{E}(\tilde{Y} \mid \tilde{X}) = \tilde{g}(\beta^\top \tilde{X}).
+\]
+
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Comparison between MAVE and EE estimators}
+\protect\phantomsection\label{comparison-between-mave-and-ee-estimators}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+
+\begin{table}
+\centering
+\caption{Mean (SD) of Frobenius norm error between the estimated and true subspace between MAVE and one-step EE.}
+
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{2}{c}{$n=100$} & \multicolumn{2}{c}{$n=500$} &
+\multicolumn{2}{c}{$n=1000$} & \multicolumn{2}{c}{$n=2500$} &
+\multicolumn{2}{c}{$n=5000$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Method & MAVE & EE & MAVE & EE & MAVE & EE & MAVE & EE & MAVE & EE \\
+\midrule
+Oracle & 0.216 (0.136) & 0.635 (0.261) & 0.030 (0.010) & 0.379 (0.131) & 0.015 (0.005) & 0.316 (0.107) & 0.006 (0.002) & 0.254 (0.086) & 0.003 (0.001) & 0.219 (0.070) \\
+RA     & 1.343 (0.341) & 1.352 (0.332) & 0.447 (0.392) & 0.463 (0.384) & 0.223 (0.288) & 0.232 (0.282) & 0.073 (0.157) & 0.080 (0.153) & 0.026 (0.035) & 0.031 (0.035) \\
+DR     & 1.537 (0.267) & 1.543 (0.262) & 0.568 (0.369) & 0.589 (0.361) & 0.303 (0.257) & 0.323 (0.253) & 0.140 (0.151) & 0.162 (0.148) & 0.078 (0.058) & 0.100 (0.061) \\
+PO     & 1.487 (0.318) & 1.491 (0.315) & 0.663 (0.450) & 0.657 (0.445) & 0.432 (0.401) & 0.412 (0.393) & 0.287 (0.345) & 0.246 (0.333) & 0.221 (0.293) & 0.165 (0.280) \\
+RP     & 1.768 (0.218) & 1.776 (0.217) & 1.413 (0.259) & 1.443 (0.254) & 1.192 (0.240) & 1.226 (0.237) & 0.913 (0.255) & 0.952 (0.249) & 0.676 (0.285) & 0.697 (0.271) \\
+\bottomrule
+\end{tabular}
+}
+
+\end{table}
+\end{frame}
+
+\begin{frame}{Assumption for csMAVE}
+\protect\phantomsection\label{assumption-for-csmave}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-warning-color!10!white, colframe=quarto-callout-warning-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title={Assumption (csMAVE)}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+\small
+
+\begin{enumerate}
+\item
+  \((Y_i,X_i,C_i)\) are i.i.d.
+\item
+  \(X\) and \(\mu(X)\) have finite moments of all orders.
+\item
+  \(f_X(x)\) has bounded fourth derivatives and is bounded away from
+  zero on compact support \(\mathcal{X}\).
+\item
+  \(\mu(X)=g(\beta^\top X)\) with \(\beta^\top\beta=I_d\) and \(g\)
+  having bounded continuous third derivatives.
+\item
+  \(K(\cdot)\) is bounded, spherically symmetric, differentiable, and
+  satisfies \(\int UU^\top K(U)\,dU = I\).
+\item
+  \(\displaystyle \max_{1 \le i \le n} |\hat{\mu}(X_i) - \mu(X_i)| = O_p(R_n)\).
+\end{enumerate}
+
+\end{tcolorbox}
+\end{frame}
+
+
+
+
+\end{document}
