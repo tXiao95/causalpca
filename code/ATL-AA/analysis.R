@@ -8,6 +8,8 @@ library(pcpr)
 library(SuperLearner)
 library(MAVE)
 library(torch) # Required for the Neural Network
+# Paper figures and numerical outputs are indexed in results/ATL-AA/arxiv_v1/README.md.
+dir.create("results/ATL-AA/supporting_figures", recursive = TRUE, showWarnings = FALSE)
 
 # Ensure you have all wrappers sourced
 source(here("R/nuisance_outcome_regression.R")) 
@@ -131,7 +133,7 @@ qgcomp_curve_fit <- qgcomp.boot(
 # Plot the curved dose-response line
 plot(qgcomp_curve_fit)
 
-ggsave(here("results/jasa-initial-submission/ATL-AA/qgcomp.pdf"),
+ggsave(here("results/ATL-AA/supporting_figures/qgcomp.pdf"),
   width = 7.2, 
   height = 3.2, 
   dpi = 300
@@ -172,7 +174,7 @@ ggplot(pred_resp, aes(z, est, ymin = est - 1.96*se, ymax = est + 1.96*se)) +
     y = "Estimated Change in Birth Weight (g)"
   )
 
-ggsave(here("results/jasa-initial-submission/ATL-AA/bkmr_univariate.pdf"),
+ggsave(here("results/ATL-AA/supporting_figures/bkmr_univariate.pdf"),
        width = 7.2, 
        height = 4.2, 
        dpi = 300
@@ -209,7 +211,7 @@ ggplot(risks.overall, aes(x = quantile, y = est)) +
     y = "Expected Difference in Birth Weight (vs. Median)"
   )
 
-ggsave(here("results/jasa-initial-submission/ATL-AA/bkmr_diff.pdf"),
+ggsave(here("results/ATL-AA/supporting_figures/bkmr_diff.pdf"),
        width = 7.2, 
        height = 4.2, 
        dpi = 300
@@ -331,7 +333,7 @@ ers_plt <- ggplot(final_ERS$results, aes(x = -Z1, y = estimate)) +
   ggtitle(NULL)
 
 ers_plt
-ggsave(filename = "results/jasa-initial-submission/ATL-AA/causal_ers_no_title.pdf",
+ggsave(filename = "results/ATL-AA/supporting_figures/causal_ers_no_title.pdf",
        plot = ers_plt, width = 7.2, height = 4)
 
 
@@ -411,5 +413,5 @@ assoc_plt <- ggplot(assoc_ERS$results, aes(x = Z_assoc1, y = estimate)) +
 assoc_plt
 
 # Causal ERS
-ggsave(filename = "results/jasa-initial-submission/ATL-AA/assocation_ers.pdf",
+ggsave(filename = "results/ATL-AA/supporting_figures/assocation_ers.pdf",
        plot = assoc_plt, width = 8, height = 6)

@@ -1517,7 +1517,7 @@ that \textbf{preserve the exposure-response curve
 \begingroup
 \captionsetup{font=pfasapplication}
 ```
-![PFAS exposure-response curve from ATL-AA](../../../results/ATL-AA/ers_causal_no_title_main_paper.pdf){width="90%"}
+![PFAS exposure-response curve from ATL-AA](../../../results/ATL-AA/arxiv_v1/figures/ers_causal_no_title_main_paper.pdf){width="90%"}
 ```{=tex}
 \endgroup
 ```
@@ -1539,7 +1539,7 @@ that \textbf{preserve the exposure-response curve
   width=0.96\linewidth,
   height=3.45cm,
   keepaspectratio
-]{../../../results/ATL-AA/bkmr_diff.pdf}
+]{../../../results/ATL-AA/arxiv_v1/figures/bkmr_diff.pdf}
 \end{minipage}
 
 \vspace{0.04cm}
@@ -1564,7 +1564,7 @@ All four PFAS share a quantile versus the median.}
   width=0.96\linewidth,
   height=3.45cm,
   keepaspectratio
-]{../../../results/ATL-AA/qgcomp.pdf}
+]{../../../results/ATL-AA/arxiv_v1/figures/qgcomp.pdf}
 \end{minipage}
 
 \vspace{0.04cm}

@@ -1,6 +1,8 @@
 library(ggplot2)
 library(dplyr)
 
+dir.create("results/ATL-AA/supporting_figures", recursive = TRUE, showWarnings = FALSE)
+
 # 1. Create the data frame with your exact values
 plot_data <- data.frame(
   Exposure = rep(c("PFOS", "PFOA", "PFNA", "PFHxS"), 2),
@@ -47,7 +49,7 @@ heatmap <- ggplot(plot_data, aes(x = Exposure, y = Method, fill = Value)) +
     axis.text.y = element_text(face = "bold", color = "black")
   )
 
-ggsave(filename = "results/jasa-initial-submission/ATL-AA/diag_plot_notitle.pdf",
+ggsave(filename = "results/ATL-AA/supporting_figures/diag_plot_notitle.pdf",
        plot = heatmap, width = 8, height = 4)
 
 
@@ -115,7 +117,7 @@ heatmap <- ggplot(plot_data, aes(x = Dimension, y = Method, fill = Value)) +
 print(heatmap)
 
 # 4. Save the plot
-ggsave(filename = "results/jasa-initial-submission/ATL-AA/diag_plot_n=500.pdf",
+ggsave(filename = "results/ATL-AA/supporting_figures/diag_plot_n=500.pdf",
         plot = heatmap, width = 12, height = 5)
 library(ggplot2)
 library(dplyr)
@@ -181,5 +183,5 @@ heatmap <- ggplot(plot_data, aes(x = Dimension, y = Method, fill = Value)) +
 print(heatmap)
 
 # 4. Save the plot
-ggsave(filename = "results/jasa-initial-submission/ATL-AA/diag_plot_n=5000.pdf",
+ggsave(filename = "results/ATL-AA/supporting_figures/diag_plot_n=5000.pdf",
         plot = heatmap, width = 12, height = 5)

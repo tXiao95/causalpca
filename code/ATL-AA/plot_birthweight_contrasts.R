@@ -1,5 +1,5 @@
 # From the project root: Rscript code/ATL-AA/plot_birthweight_contrasts.R
-out_dir <- "results/jasa-initial-submission/ATL-AA"
+out_dir <- "results/ATL-AA/percentile_contrasts"
 d <- read.csv(file.path(out_dir, "percentile_contrasts.csv"))
 stopifnot(identical(d$contrast, c("90th minus 10th", "75th minus 25th")),
           all(d$lower95 <= d$grams & d$grams <= d$upper95))

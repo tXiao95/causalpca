@@ -1,6 +1,6 @@
 # Run from the project root. Annotate the slide's original vector figure.
-fig_dir <- normalizePath("results/jasa-initial-submission/ATL-AA")
-original <- file.path(fig_dir, "ers_causal_no_title_main_paper.pdf")
+fig_dir <- normalizePath("results/ATL-AA/percentile_contrasts")
+original <- file.path(dirname(fig_dir), "arxiv_v1", "figures", "ers_causal_no_title_main_paper.pdf")
 profiles <- read.csv(file.path(fig_dir, "percentile_profiles.csv"))
 stopifnot(identical(profiles$percentile, c(10L, 25L, 75L, 90L)),
           all(is.finite(profiles$Z_slide)))
