@@ -18,6 +18,10 @@ library(data.table)
 #' @param args_outcome List of additional arguments to pass to outcome_fitter.
 #' @param return_influence Include the final DR influence values (observations by target).
 #' @param args_gps List of additional arguments to pass to gps_fitter.
+#' @param subject_id Optional participant IDs for grouping repeated rows in outer folds
+#'   and in the outcome Super Learner's internal validation folds.
+#' @param return_dr_diagnostics Return the RA estimate and effective sample sizes
+#'   for the kernel weights before and after inverse GPS weighting at each DR target.
 #' 
 #' @return A list containing the globally aggregated 'results' data frame and 'metadata'.
 
@@ -33,11 +37,14 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
                          optimize_bw = FALSE,
                          args_outcome = list(),
                          args_gps = list(),
-                         return_influence = FALSE) {
+                         return_influence = FALSE,
+                         return_dr_diagnostics = FALSE,
+                         subject_id = NULL) {
   
   estimator <- match.arg(estimator)
   
   if (return_influence && estimator != "DR") stop("Influence values require DR.")
+  if (return_dr_diagnostics && estimator != "DR") stop("DR diagnostics require DR.")
   n <- length(Y)
   X_df <- as.data.frame(X)
   C_df <- as.data.frame(C)
@@ -50,7 +57,13 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
   if (L == 1) warning("L=1 disables cross-fitting: nuisances and estimation use the same data.")
   
   set.seed(seed)
-  folds <- sample(rep(1:L, length.out = n))
+  if (is.null(subject_id)) {
+    folds <- sample(rep(1:L, length.out = n))
+  } else {
+    stopifnot(length(subject_id) == n, !anyNA(subject_id), length(unique(subject_id)) >= L)
+    ids <- unique(subject_id)
+    folds <- sample(rep(seq_len(L), length.out = length(ids)))[match(subject_id, ids)]
+  }
   
   # ---------------------------------------------------------
   # 1. Pre-allocate Global Prediction Structures
@@ -79,6 +92,7 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
     # --- Train Outcome Model and Predict ---
     if (estimator %in% c("RA", "DR")) {
       out_req <- list(Y = Y[train_idx], X = X_df[train_idx, , drop=FALSE], C = C_df[train_idx, , drop=FALSE], mu_fitter = outcome_fitter)
+      if (!is.null(subject_id)) out_req$id <- subject_id[train_idx]
       out_mod <- do.call(outcome_model, c(out_req, args_outcome))
       
       m_obs_full[test_idx] <- predict(out_mod, newdata = cbind(X_df[test_idx, , drop=FALSE], C_df[test_idx, , drop=FALSE]))
@@ -152,14 +166,24 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
     else if (estimator == "DR") {
       m_hat_j <- m_target_mat[, j]
       
-      compute_dr <- function(h_vec) {
+      compute_dr <- function(h_vec, diagnostics = FALSE) {
         K_weights <- rep(1, n)
         for (dim_idx in 1:p) K_weights <- K_weights * dnorm((X_df[, dim_idx] - x_target[dim_idx]) / h_vec[dim_idx])
         den <- sum(K_weights * inv_pi)
         
+        # Evaluate concentration at the selected bandwidth only. If the DR
+        # correction falls back to zero, its effective sample size is undefined.
+        diag_values <- if (diagnostics) {
+          effective_n <- function(weights) {
+            if (sum(weights) == 0) return(NA_real_)
+            1 / sum((weights / sum(weights))^2)
+          }
+          c(ra_estimate = ra_est, kernel_ess = effective_n(K_weights),
+            dr_weight_ess = if (den < 1e-12) NA_real_ else effective_n(K_weights * inv_pi))
+        }
         if (den < 1e-12) {
           psi_i <- m_hat_j - ra_est
-          return(list(est = ra_est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i), influence = if (return_influence) psi_i))
+          return(list(est = ra_est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i), influence = if (return_influence) psi_i, diagnostics = diag_values))
         }
         
         w_i <- n * (K_weights * inv_pi) / den 
@@ -168,7 +192,7 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
         
         # The true DML influence function utilizing the full N cross-fitted residuals
         psi_i <- w_i * (Y - m_obs_full) + (m_hat_j - est)
-        return(list(est = est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i), influence = if (return_influence) psi_i))
+        return(list(est = est, se = sd(psi_i)/sqrt(n), var_psi = var(psi_i), influence = if (return_influence) psi_i, diagnostics = diag_values))
       }
       
       if (optimize_bw) {
@@ -188,16 +212,16 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
         
         h_final <- 0.8 * h_opt_vec
         h_out[] <- h_final
-        final <- compute_dr(h_final)
+        final <- compute_dr(h_final, diagnostics = return_dr_diagnostics)
         
       } else {
         h_out[] <- h_pilot
-        final <- compute_dr(h_pilot)
+        final <- compute_dr(h_pilot, diagnostics = return_dr_diagnostics)
       }
       
       return(list(
         row = c(estimate = final$est, se = final$se, ci_lower = final$est - 1.96*final$se, ci_upper = final$est + 1.96*final$se),
-        h = h_out, influence = final$influence
+        h = h_out, influence = final$influence, diagnostics = final$diagnostics
       ))
     }
   })
@@ -223,5 +247,7 @@ crossfit_ERS <- function(Y, X, C, x_eval = NULL,
   )
   if (return_influence)
     output$influence <- do.call(cbind, lapply(loop_out, `[[`, "influence"))
+  if (return_dr_diagnostics)
+    output$dr_diagnostics <- as.data.frame(do.call(rbind, lapply(loop_out, `[[`, "diagnostics")))
   output
 }
